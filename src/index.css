@@ -1877,6 +1877,8 @@ body.no-scroll {
   gap: 16px;
   font-family: var(--display);
   font-size: 13px;
+  text-align: center;
+  padding: 0 24px;
   color: var(--mute);
   background: var(--base);
   transition: opacity 0.9s var(--ease), visibility 0.9s;

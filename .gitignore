@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Old / tailored CVs: kept locally, not published
+cv/akbope-cv-old.pdf
+cv/cv-res-expo.html
+cv/build-res-expo.py
+cv/print-res-expo.mjs
