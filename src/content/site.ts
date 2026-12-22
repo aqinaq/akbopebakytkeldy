@@ -7,7 +7,7 @@ export const profile = {
   fullName: 'Akbope Bakytkeldy',
   role: { en: 'Product designer & full-stack developer', kk: 'Өнім дизайнері және full-stack әзірлеуші' } as L,
   location: { en: 'Astana, Kazakhstan', kk: 'Астана, Қазақстан' } as L,
-  portrait: `${B}akbope-portrait.webp`,
+  portrait: `${B}akbope-photo.webp`,
   cv: { en: `${B}akbope-cv.pdf`, kk: `${B}akbope-cv.pdf` },
 
   email: 'bopebaqytkeldy@gmail.com',
