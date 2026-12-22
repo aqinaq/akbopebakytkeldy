@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Akbope Bakytkeldy — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* CV in the portfolio's Y2K pastel style. Edit the DATA block below, then: node cv/print.mjs */
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1d1838; --ink2: rgba(29,24,56,.78); --mute: rgba(29,24,56,.56); --line: rgba(29,24,56,.14);
+    --blue: #7fd1ff; --lilac: #c49bff; --pink: #ff8fc7; --butter: #ffd84d; --mint: #7ee8ad; --peach: #ffb38a;
+    --display: 'Unbounded', sans-serif; --body: 'Onest', sans-serif; --link: #5b45c2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: var(--body); color: var(--ink); font-size: 8.9pt; line-height: 1.42; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+
+  .page {
+    position: relative; width: 210mm; height: 297mm; padding: 13mm 14mm 14mm; overflow: hidden;
+    background:
+      radial-gradient(70mm 60mm at 6% 2%, #ffe0f1 0%, rgba(255,224,241,0) 100%),
+      radial-gradient(80mm 60mm at 100% 0%, #ebe1ff 0%, rgba(235,225,255,0) 100%),
+      radial-gradient(90mm 70mm at 100% 100%, #dcefff 0%, rgba(220,239,255,0) 100%),
+      #fbfaff;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .head { display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: end; }
+  .kicker { font-family: var(--display); font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); display: flex; align-items: center; gap: 6px; }
+  .orb { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none;
+    background: radial-gradient(circle at 34% 30%, #fff 0 16%, var(--t, var(--lilac)) 55%, color-mix(in srgb, var(--t, var(--lilac)) 70%, #3a2a7a) 100%); }
+  h1 { font-family: var(--display); font-weight: 700; font-size: 25pt; line-height: 1.05; letter-spacing: -.045em; margin: 2.4mm 0 1.6mm;
+    white-space: nowrap; display: inline-block; padding-right: 1mm;
+    background: linear-gradient(180deg, #8f86c9 0%, #4a4380 38%, #1d1838 52%, #6f66ad 72%, #b9b0ea 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .role { font-family: var(--display); font-weight: 500; font-size: 10.5pt; letter-spacing: -.02em; }
+  .meta { color: var(--ink2); margin-top: 1.5mm; }
+  .contact { display: grid; gap: 1.6mm; justify-items: end; font-size: 8.6pt; }
+  .contact a { display: inline-flex; align-items: center; gap: 6px; padding: 1.2mm 3.2mm; border-radius: 99px; background: #fff; box-shadow: 0 1px 4px rgba(90,70,170,.16); }
+  .contact a b { font-weight: 600; }
+  .contact a span { color: var(--mute); }
+  .status { display: inline-flex; align-items: center; gap: 6px; margin-top: 2.2mm; padding: 1.2mm 3.4mm; border-radius: 99px; background: #fff;
+    font-size: 8.4pt; font-weight: 500; box-shadow: 0 1px 4px rgba(90,70,170,.14); }
+  .live { width: 7px; height: 7px; border-radius: 50%; background: #3ccf7a; }
+  .profile { margin-top: 4.5mm; padding: 3.2mm 4.4mm; border-radius: 4mm; background: rgba(255,255,255,.78);
+    box-shadow: 0 2px 10px rgba(90,70,170,.09); font-size: 9.2pt; line-height: 1.48; }
+
+  h2 { display: flex; align-items: center; gap: 7px; font-family: var(--display); font-weight: 600; font-size: 11pt; letter-spacing: -.03em; margin: 4.6mm 0 2.4mm; }
+  h2 .orb { width: 11px; height: 11px; }
+  h2::after { content: ''; flex: 1; border-top: 1px dashed var(--line); margin-left: 4px; }
+  h2 small { font-family: var(--body); font-weight: 400; font-size: 7.6pt; letter-spacing: 0; color: var(--mute); order: 3; }
+
+  .card { padding: 2.9mm 3.6mm; border-radius: 4mm; background: rgba(255,255,255,.85); box-shadow: 0 1px 6px rgba(90,70,170,.08); break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  h3 { font-family: var(--display); font-weight: 600; font-size: 10.4pt; letter-spacing: -.03em; display: flex; align-items: center; gap: 6px; }
+  .when { font-family: var(--display); font-size: 7pt; color: var(--mute); white-space: nowrap; }
+  .sub { color: var(--ink2); font-size: 8.5pt; margin-top: .4mm; }
+  ul.b { margin-top: 1.2mm; display: grid; gap: .5mm; }
+  ul.b li { list-style: none; position: relative; padding-left: 4mm; color: var(--ink2); }
+  ul.b li::before { content: '✦'; position: absolute; left: 0; top: .2mm; font-size: 7pt; color: #a98bff; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.1mm; margin-top: 1.6mm; }
+  .tags span { font-size: 7.2pt; padding: .35mm 2.2mm; border-radius: 99px; background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--t, var(--lilac)) 28%, #fff));
+    box-shadow: 0 1px 2px rgba(90,70,170,.14); }
+  .num { font-weight: 600; color: var(--ink); }
+  .links { display: flex; align-items: center; gap: 1.6mm; margin-top: 1.8mm; }
+  .links a { font-size: 7.6pt; font-weight: 600; color: var(--link); padding: .5mm 2.4mm; border-radius: 99px; background: #fff; box-shadow: 0 1px 3px rgba(90,70,170,.18); }
+  .links a.url { font-weight: 400; color: var(--mute); background: none; box-shadow: none; padding-left: 0; }
+
+  /* screenshots, framed like the site's windows */
+  .shot { border-radius: 2.6mm; overflow: hidden; border: 1.6px solid #fff; box-shadow: 0 2px 8px rgba(90,70,170,.18); background: #fff; display: block; }
+  .shot .bar { height: 3.4mm; display: flex; align-items: center; gap: 1mm; padding: 0 1.6mm; background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--t, var(--lilac)) 22%, #f2eeff)); }
+  .shot .bar i { width: 1.5mm; height: 1.5mm; border-radius: 50%; }
+  .shot .bar i:nth-child(1) { background: #ff8fc7; } .shot .bar i:nth-child(2) { background: #ffd84d; } .shot .bar i:nth-child(3) { background: #7ee8ad; }
+  .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+
+  .exp { display: grid; grid-template-columns: 1fr 62mm; gap: 4mm; align-items: start; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6mm; }
+  .prod .shot { margin-bottom: 2.2mm; }
+  .prod .shot img { aspect-ratio: 16 / 7.6; }
+  .mini .shot img { aspect-ratio: 16 / 7.2; }
+  .mini h3 { font-size: 9pt; white-space: nowrap; }
+  .mini p { color: var(--ink2); font-size: 7.9pt; margin-top: .8mm; line-height: 1.38; }
+  .mini .shot { margin-bottom: 1.8mm; }
+  .mini.text { display: flex; flex-direction: column; justify-content: center;
+    background: linear-gradient(160deg, #fff, color-mix(in srgb, var(--t) 25%, #fff)); }
+
+  .stack { display: grid; gap: 2.6mm; }
+  .motion { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm; }
+  .mo { display: block; padding: 2.2mm; }
+  .mo .shot { margin-bottom: 1.6mm; }
+  .mo .vid { position: relative; }
+  .mo .vid img { aspect-ratio: 16 / 10; object-position: center; }
+  .mo .vid b { position: absolute; right: 1.6mm; bottom: 1.6mm; width: 5.5mm; height: 5.5mm; border-radius: 50%; display: grid; place-items: center;
+    background: #fff; font-size: 6.5pt; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  .mo h3 { font-size: 8.6pt; }
+  .mo .when { display: block; margin-top: .3mm; }
+  .mo p { color: var(--ink2); font-size: 7.6pt; line-height: 1.35; margin-top: .6mm; }
+  .mo.text { display: flex; flex-direction: column; justify-content: center; background: linear-gradient(160deg, #fff, color-mix(in srgb, var(--mint) 30%, #fff)); }
+  .posters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3.4mm 3mm; margin-top: 3.4mm; }
+  .posters a { display: block; }
+  .posters img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 2.2mm; border: 1.6px solid #fff; box-shadow: 0 2px 8px rgba(90,70,170,.2); display: block; }
+  .posters span { display: block; margin-top: 1mm; font-size: 7pt; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+  .skills h4 { font-weight: 600; font-size: 9pt; margin-bottom: 1mm; }
+
+  .foot { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between;
+    font-family: var(--display); font-size: 6.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .foot a { color: var(--link); }
+</style>
+</head>
+<body>
+<div id="cv"></div>
+
+<script>
+/* ═════════ DATA: edit here ═════════ */
+const ME = {
+  name: 'Akbope Bakytkeldy',
+  role: 'Product designer + full-stack developer',
+  meta: 'Astana, Kazakhstan · Astana IT University, Software Engineering, class of 2027 · Kazakh, Russian, English (working proficiency), learning Spanish',
+  status: 'Open to junior product design, frontend and full-stack roles',
+  portfolio: 'https://aqinaq.github.io/akbopebakytkeldy/',
+  email: 'bopebaqytkeldy@gmail.com',
+  links: [
+    ['Portfolio', 'aqinaq.github.io/akbopebakytkeldy', 'https://aqinaq.github.io/akbopebakytkeldy/'],
+    ['LinkedIn', 'akbope-bakytkeldy', 'https://www.linkedin.com/in/akbope-bakytkeldy-b8a1332aa/'],
+    ['GitHub', 'aqinaq', 'https://github.com/aqinaq'],
+    ['Telegram', '@akiboupie', 'https://t.me/akiboupie'],
+  ],
+  profile: 'Product-minded designer who writes the code. I take ideas from problem framing and user flows through interface design, code, testing and deployment, end to end. I build products for learning, language, productivity, retail and responsible AI, with particular care for <b>bilingual Kazakh-first experiences</b>, accessibility, privacy and honest product language.',
+}
+
+const EXPERIENCE = [
+  { title: 'Frontend developer intern', org: 'National Bureau of Economic Research of Kazakhstan', when: 'Dec 2026 – now', t: 'var(--blue)',
+    sub: 'Astana · hybrid · AITU × NBER dual education program',
+    bullets: [
+      'Building frontend components for a management dashboard: the digital profile of a government agency (<span class="num">Ministry of Economy</span>).',
+      'Implementing interactive data-visualization UI: indicators, filters and tables.',
+      'Working with a multidisciplinary team to turn analytical requirements into functional, user-friendly interfaces.',
+    ],
+    tags: ['Front-end development', 'JavaScript', 'Dashboards', 'Data visualization'] },
+  { title: 'Creative design & frontend development intern', org: 'KXTrude', when: 'Nov 2026 – now', t: 'var(--pink)',
+    sub: 'Astana engineering company that designs and simulates polymer extrusion dies',
+    url: 'https://kxtrude.com/', img: 'img/evidence-kxtrude.jpg',
+    bullets: [
+      'Designed and built the live company site in <span class="num">4 languages</span> (EN, ZH, RU, KK): <span class="num">16 localized pages</span> generated by a Python build from one content source.',
+      'Structured the story for manufacturers: services, case studies, research, platform demo, partners; a light 30-item media gallery that respects reduced motion.',
+      'Built an internal CRM (React, Supabase PostgreSQL and Auth) that replaced a shared spreadsheet for companies, opportunities and follow-ups; <span class="num">in daily use</span> by the team.',
+    ],
+    tags: ['HTML/CSS/JS', 'Python build', 'Cloudflare', 'React', 'Supabase', 'i18n'] },
+]
+
+const PRODUCTS = [
+  { name: 'Focus10', when: '2026 · live', t: 'var(--blue)', img: 'img/projects-focus10.jpg',
+    url: 'https://focus10-ten.vercel.app/', code: 'https://github.com/aqinaq/focus10',
+    sub: 'Task and time tracking for freelancers · full-stack',
+    bullets: ['No-sign-up private 30-day demo workspace.', 'Timers tied to tasks and projects, weekly reports, RFC 4180 CSV export.', '<span class="num">127 automated tests</span> on real PostgreSQL; advisory lock + partial unique index prevent double timers.'],
+    tags: ['React', 'Express', 'PostgreSQL', 'Auth'] },
+  { name: 'Agylshyn', when: '2026 · live', t: 'var(--lilac)', img: 'img/projects-agylshyn.jpg',
+    url: 'https://aqinaq.github.io/agylshyn/', code: 'https://github.com/aqinaq/agylshyn',
+    sub: 'Bilingual practice for Cambridge coursebooks · full-stack',
+    bullets: ['<span class="num">13 books, 937 units, 21,562 questions</span>.', 'Instant checking, progressive hints, mistake review, spaced repetition.', 'Offline PWA, optional sync, teacher view; CI on every push.'],
+    tags: ['PWA', 'Content pipeline', 'SRS', 'CI'] },
+  { name: 'Mountain', when: '2026 · testing', t: 'var(--mint)', img: 'img/projects-mountain.jpg',
+    url: 'https://mountain-sepia.vercel.app/',
+    sub: 'Private English reader with Kazakh translation · full-stack',
+    bullets: ['Imports EPUB, PDF, TXT, Markdown, subtitles and articles.', 'Translation and vocabulary in context, saved with the passage.', 'SQLite FTS5 search, one-time-code device linking, offline chapters.'],
+    tags: ['Node', 'SQLite', 'EPUB / PDF'] },
+  { name: 'AIELTS', when: '2026 · prototype', t: 'var(--butter)', img: 'img/evidence-aielts.jpg',
+    url: 'https://aielts-sigma.vercel.app/',
+    sub: 'AI IELTS speaking & writing practice for Kazakh speakers',
+    bullets: ['Speech transcription, writing input and ready-made tasks.', 'Feedback structured by fluency, vocabulary, grammar and task response.', 'Honest framing: an “estimated practice band”, never an official score.'],
+    tags: ['AI integration', 'Speech-to-text', 'UX writing'] },
+  { name: 'DOS Optics', when: '2026 · concept', t: 'var(--peach)', img: 'img/evidence-dos-optics.jpg',
+    url: 'https://dosoptics.vercel.app/',
+    sub: 'Retail concept for a Kazakhstan eyewear brand · strategy, art direction, UX/UI, frontend',
+    bullets: ['One journey from frame discovery to a <span class="num">7-city</span> salon directory and vision-check booking.', 'Kazakh-first, three-language prototype: 3D catalog, filters, cart and account states.', 'Pitched independently; proposal declined, kept as a portfolio concept (not commissioned).'],
+    tags: ['Art direction', '3D catalog', 'Booking flow'] },
+  { name: 'Tesokeu', when: '2026 · live', t: 'var(--pink)', img: 'img/evidence-tesokeu.jpg',
+    url: 'https://tesokeu.vercel.app/',
+    sub: 'Calm one-word-at-a-time focus reader · full-stack',
+    bullets: ['Personal bookshelf with PDF, EPUB, TXT and article import.', 'Adjustable pace (100–900 WPM), bookmarks, 7-day activity chart and weekly goal.', 'Opt-in device sync; the import server keeps no uploaded files.'],
+    tags: ['JavaScript', 'Python', 'Upstash Redis'] },
+]
+
+const MORE = [
+  { name: '99 есім', t: 'var(--mint)', img: 'img/evidence-99-esim.jpg', url: 'https://aqinaq.github.io/99-esim/', tag: 'Live PWA',
+    text: 'Kazakh PWA for the 99 names of Allah: meanings, dhikr counters and a daily habit tracker, with content traced to the source book.' },
+  { name: 'Akanki', t: 'var(--lilac)', img: 'img/evidence-akanki.jpg', url: 'https://akanki.vercel.app/', tag: 'Live app',
+    text: 'Local-first flashcards and quizzes with four-rating spaced review and in-browser PDF extraction.' },
+  { name: 'JORYQ Travel', t: 'var(--blue)', img: 'img/evidence-joryq.jpg', url: 'https://joryq.vercel.app/', tag: 'Demo',
+    text: 'Kazakh/Russian travel demo: six tour pages, route maps, two-tour comparison and day/night landscapes.' },
+  { name: 'MammaMia!', t: 'var(--peach)', img: 'img/evidence-mammamia.jpg', url: 'https://mammamia-swart-delta.vercel.app/', tag: 'Concept',
+    text: 'Almaty creative-studio concept: Aegean identity, SVG pottery animation, schedule-aware pricing form.' },
+  { name: 'BAGYT Academy', t: 'var(--butter)', img: 'img/evidence-bagyt.jpg', url: 'https://bagyt-mauve.vercel.app/', tag: 'Concept',
+    text: 'Course-discovery concept with an interactive compass, two-course comparison and a three-question finder.' },
+  { name: 'OFF//RECORD', t: 'var(--pink)', img: '', url: 'https://qedqed.netlify.app/', tag: 'Experiment',
+    text: 'Fictional culture-magazine experiment exploring editorial typography, art direction and responsive storytelling.' },
+]
+
+const MOTION = [
+  { name: 'Harley Quinn', img: 'harleyquinn', tag: 'Title sequence', text: 'Seeded type chaos that snaps into an episode card.' },
+  { name: 'Glitch Type Machine', img: 'glitch-type-machine', tag: 'Interactive', url: 'https://aqinaq.github.io/glitch-type-machine/', text: 'Live ASCII type machine: eyes, glow and glitch in code.' },
+  { name: 'Уақытың бар ма', img: 'uakytyn-bar-ma', tag: 'Kazakh type', text: 'Letters fall with real physics (Matter.js) inside a clock.' },
+  { name: 'All of the Lights', img: 'all-of-the-lights', tag: 'Kinetic type', text: 'Lyric-driven edit cut to 142 BPM.' },
+  { name: 'Mug Ad', img: 'mug-ad', tag: 'Product ad', text: 'A liquid heart pours into a mug. Concept only.' },
+  { name: 'Transitions Lab', img: 'transitions-lab', tag: 'Transitions', text: 'Match cut, morph, smear and mask wipe on a 120 BPM beat.' },
+  { name: '6words2learn', img: '6words2learn', tag: 'Principles', text: 'Easing, overlap, stagger, overshoot, hold and loop on one word.' },
+]
+
+// [image in cv/img/gd-*.jpg, caption]
+const POSTERS = [
+  ['lalagul', 'Lalagül · album cover'], ['are-you-bored-yet', 'Are You Bored Yet · type'], ['kok-coffee', 'Kök Coffee · poster'], ['idea', 'Idea · poster'], ['light', 'Light · poster'],
+  ['sushi-1', 'Shinkai Sushi · series'], ['sushi-2', 'Shinkai Sushi · series'], ['sushi-3', 'Shinkai Sushi · series'], ['sushi-4', 'Shinkai Sushi · series'], ['pizza', 'Pizza · poster'],
+  ['desserts', 'Jardin des Macarons'], ['dessert3', 'Jardin des Macarons'], ['dessert4', 'Jardin des Macarons'], ['dessert5', 'Jardin des Macarons'], ['smallthings', 'Small Things · poster'],
+  ['claude-1', 'Kazakh carousel · 1/8'], ['claude2', 'Kazakh carousel · 2/8'], ['claude3', 'Kazakh carousel · 3/8'], ['claude4', 'Kazakh carousel · 4/8'], ['copying', 'Copying · poster'],
+]
+
+/* ═════════ RENDER ═════════ */
+const host = u => u.replace(/^https?:\/\//, '').replace(/\/$/, '')
+const tags = a => `<div class="tags">${a.map(x => `<span>${x}</span>`).join('')}</div>`
+const bullets = a => `<ul class="b">${a.map(x => `<li>${x}</li>`).join('')}</ul>`
+const shot = (img, url, t) => img ? `<a class="shot" href="${url}" style="--t:${t}"><div class="bar"><i></i><i></i><i></i></div><img src="${img}" alt=""></a>` : ''
+const links = p => `<div class="links"><a href="${p.url}">Live ↗</a>${p.code ? `<a href="${p.code}">Code ↗</a>` : ''}<a class="url" href="${p.url}">${host(p.url)}</a></div>`
+const foot = n => `<div class="foot"><span>Akbope · product design + full-stack</span><span>Portfolio: <a href="${ME.portfolio}">${host(ME.portfolio)}</a></span><span>0${n} / 05</span></div>`
+const prodCard = p => `<div class="card prod" style="--t:${p.t}">
+  ${shot(p.img, p.url, p.t)}
+  <div class="row"><h3><i class="orb" style="--t:${p.t}"></i><a href="${p.url}">${p.name}</a></h3><span class="when">${p.when}</span></div>
+  <div class="sub">${p.sub}</div>${bullets(p.bullets)}${tags(p.tags)}${links(p)}</div>`
+const e = EXPERIENCE
+
+document.getElementById('cv').innerHTML = `
+<section class="page">
+  <header class="head">
+    <div>
+      <div class="kicker"><i class="orb"></i> Curriculum vitae · 2026</div>
+      <h1>${ME.name}</h1>
+      <div class="role">${ME.role}</div>
+      <div class="meta">${ME.meta}</div>
+      <div class="status"><i class="live"></i> ${ME.status}</div>
+    </div>
+    <div class="contact">
+      ${ME.email ? `<a href="mailto:${ME.email}"><b>Email</b> <span>${ME.email}</span></a>` : ''}
+      ${ME.links.map(([a, b, h]) => `<a href="${h}"><b>${a}</b> <span>${b}</span></a>`).join('')}
+    </div>
+  </header>
+  <div class="profile">${ME.profile}</div>
+
+  <h2><i class="orb" style="--t:var(--pink)"></i>Experience</h2>
+  <div class="stack">${EXPERIENCE.map(e => `<div class="card" style="--t:${e.t}">
+    <div class="${e.img ? 'exp' : ''}">
+      <div>
+        <div class="row"><h3><i class="orb" style="--t:${e.t}"></i>${e.url ? `<a href="${e.url}">${e.title} · ${e.org}</a>` : `${e.title} · ${e.org}`}</h3><span class="when">${e.when}</span></div>
+        <div class="sub">${e.sub}</div>${bullets(e.bullets)}${tags(e.tags)}${e.url ? links(e) : ''}
+      </div>
+      ${e.img ? shot(e.img, e.url, e.t) : ''}
+    </div>
+  </div>`).join('')}</div>
+
+  <h2><i class="orb" style="--t:var(--blue)"></i>Skills</h2>
+  <div class="skills">
+    <div style="--t:var(--blue)"><h4>Product + design</h4>${tags(['Product definition', 'User flows', 'Prototyping', 'Usability testing', 'Interface design', 'Responsive systems', 'Interaction design', 'Accessibility', 'Art direction'])}</div>
+    <div style="--t:var(--lilac)"><h4>Engineering</h4>${tags(['Frontend', 'Backend APIs', 'Authentication', 'Relational databases', 'Automated testing', 'Offline-first PWAs', 'Content pipelines', 'Deployment'])}</div>
+    <div style="--t:var(--pink)"><h4>Tools</h4>${tags(['JavaScript', 'TypeScript', 'React', 'Vite', 'Express', 'PostgreSQL', 'Supabase', 'SQLite', 'Python', 'Cloudflare'])}</div>
+  </div>
+
+  ${foot(1)}
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0"><i class="orb" style="--t:var(--lilac)"></i>Selected products<small>click a name or picture to open it live</small></h2>
+  <div class="grid2" style="row-gap:3mm">${PRODUCTS.slice(0, 4).map(prodCard).join('')}</div>
+  ${foot(2)}
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0"><i class="orb" style="--t:var(--lilac)"></i>Selected products, continued</h2>
+  <div class="grid2">${PRODUCTS.slice(4).map(prodCard).join('')}</div>
+  <h2><i class="orb" style="--t:var(--peach)"></i>More projects</h2>
+  <div class="grid3">${MORE.map(m => `<div class="card mini ${m.img ? '' : 'text'}" style="--t:${m.t}">
+    ${shot(m.img, m.url, m.t)}
+    <div class="row"><h3><a href="${m.url}">${m.name}</a></h3><span class="when">${m.tag}</span></div>
+    <p>${m.text}</p>
+    <div class="links"><a href="${m.url}">Open ↗</a><a class="url" href="${m.url}">${host(m.url)}</a></div></div>`).join('')}</div>
+  ${foot(3)}
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0"><i class="orb" style="--t:var(--mint)"></i>Motion design<small>built in code: HTML, canvas, Matter.js · videos in the portfolio</small></h2>
+  <div class="motion">${MOTION.map(m => { const u = m.url || ME.portfolio; return `<a class="card mo" href="${u}" style="--t:var(--mint)">
+    <div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="vid"><img src="img/motion-${m.img}.jpg" alt=""><b>${m.url ? '↗' : '▶'}</b></div></div>
+    <div class="row"><h3>${m.name}</h3></div><span class="when">${m.tag}</span><p>${m.text}</p></a>` }).join('')}
+    <div class="card mo text" style="--t:var(--mint)"><h3>What I practise</h3><p>Easing and timing, kinetic typography, transitions on the beat, physics-driven type and seeded, repeatable randomness.</p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:1mm">
+    <div>
+      <h2><i class="orb" style="--t:var(--mint)"></i>Education</h2>
+      <div class="card"><div class="row"><h3>Astana IT University</h3><span class="when">until Jun 2027</span></div><div class="sub">BSc Software Engineering, 3rd year · class of 2027 · Astana, Kazakhstan</div></div>
+    </div>
+    <div>
+      <h2><i class="orb" style="--t:var(--peach)"></i>How I work</h2>
+      <ul class="b" style="margin-top:0">
+        <li><b>Design and build in one head:</b> the person who draws the flow also writes the API.</li>
+        <li><b>Kazakh-first, multilingual by default.</b></li>
+        <li><b>Honest product language:</b> no invented logos or metrics.</li>
+      </ul>
+    </div>
+  </div>
+  ${foot(4)}
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0"><i class="orb" style="--t:var(--butter)"></i>Graphic design<small>34 pieces · full archive in the portfolio</small></h2>
+  <div class="card" style="--t:var(--butter)">
+    <div class="sub" style="margin:0">Posters, menus and social: the <b>Lalagül</b> album cover for singer-songwriter Ayau, poster series for
+    <b>Shinkai Sushi</b> and <b>Jardin des Macarons</b>, an 8-slide Instagram explainer carousel in Kazakh, and type experiments (BOPE No.1, “Are You Bored Yet”).</div>
+  </div>
+  <div class="posters">${POSTERS.map(([p, c]) => `<a href="${ME.portfolio}"><img src="img/gd-${p}.jpg" alt="${c}"><span>${c}</span></a>`).join('')}</div>
+  ${foot(5)}
+</section>`
+</script>
+</body>
+</html>
