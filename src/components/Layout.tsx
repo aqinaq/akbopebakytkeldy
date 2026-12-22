@@ -61,7 +61,13 @@ function Header() {
       ]
   return (
     <header className={`top ${onHome ? "on-mind" : ""} ${scrolled ? 'scrolled' : ''} ${open ? 'open' : ''}`}>
-      <Link to="/" className="who" aria-label={`${profile.name}, home`}>
+      <Link
+        to="/"
+        className="who"
+        aria-label={`${profile.name}, home`}
+        // already on the 3D home (inside the brain or a hologram): fly back out to the head
+        onClick={() => pathname === '/' && window.dispatchEvent(new Event('mind:home'))}
+      >
         <i className="orb" aria-hidden="true" />
         <span>
           <b>akbope</b>

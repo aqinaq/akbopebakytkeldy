@@ -481,6 +481,7 @@ button.win-x:hover {
 .portrait-win img {
   aspect-ratio: 900 / 962;
   object-fit: cover;
+  object-position: 50% 25%;
   width: 100%;
 }
 @keyframes float {
@@ -2608,4 +2609,9 @@ body.no-scroll {
   letter-spacing: .02em;
   opacity: .8;
   font-style: italic;
+}
+
+/* about hologram: facts + contact buttons come first, the story below them */
+.h-about .h-actions {
+  margin-bottom: 14px;
 }

@@ -50,7 +50,7 @@ function Hero() {
       {/* Slot for the 3D head later: keep this element, swap its contents. */}
       <div className="hero-visual">
         <Win file="akbope.jpg" className="portrait-win">
-          <img src={profile.portrait} alt={profile.fullName} width={900} height={962} />
+          <img src={profile.portrait} alt={profile.fullName} width={960} height={1280} />
         </Win>
         <span className="sticker s1">Figma ✦</span>
         <span className="sticker s2">React</span>

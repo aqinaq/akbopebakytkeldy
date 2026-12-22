@@ -182,6 +182,13 @@ export function Mind() {
     }
   }, [ready, params, setParams])
 
+  // The logo in the header was clicked while we are already home: back to the head.
+  useEffect(() => {
+    const onHome = () => api.current?.go('person')
+    addEventListener('mind:home', onHome)
+    return () => removeEventListener('mind:home', onHome)
+  }, [])
+
   // Keyboard: Esc goes back one step.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

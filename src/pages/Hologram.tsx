@@ -18,10 +18,6 @@ function About() {
       </div>
       <div className="h-col">
         <h3>{tr(about.title)}</h3>
-        {about.paragraphs.map((p, i) => (
-          <p key={i}>{tr(p)}</p>
-        ))}
-        <p className="motto">“{tr(about.motto)}”</p>
         <dl className="h-facts">
           {facts.map((f, i) => (
             <div key={i}>
@@ -45,6 +41,10 @@ function About() {
             {t.cvLong} ↓
           </a>
         </div>
+        {about.paragraphs.map((p, i) => (
+          <p key={i}>{tr(p)}</p>
+        ))}
+        <p className="motto">“{tr(about.motto)}”</p>
       </div>
     </div>
   )
